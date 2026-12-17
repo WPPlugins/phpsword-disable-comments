@@ -1,0 +1,342 @@
+/* Pk Plugins - More Plugins Admin Card Showcase */
+.pk-mp-section {
+	max-width: 1220px;
+	margin-top: 8px;
+}
+
+.pk-mp-header {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 16px;
+	padding: 20px 24px;
+	margin-bottom: 24px;
+	background: linear-gradient(135deg, #ffffff 0%, #f0f6fc 100%);
+	border: 1px solid #dcdcde;
+	border-left: 4px solid #2271b1;
+	border-radius: 10px;
+	box-shadow: 0 2px 8px rgba(16, 24, 40, 0.04);
+}
+
+.pk-mp-header-text h2 {
+	margin: 0 0 6px;
+	font-size: 20px;
+	line-height: 1.3;
+	color: #1d2327;
+}
+
+.pk-mp-header-text p {
+	margin: 0;
+	font-size: 13.5px;
+	color: #50575e;
+}
+
+.pk-mp-browse-all {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	padding: 9px 16px;
+	border-radius: 6px;
+	border: 1px solid #2271b1;
+	color: #2271b1;
+	background: #ffffff;
+	font-weight: 600;
+	font-size: 13px;
+	text-decoration: none;
+	transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.pk-mp-browse-all:hover,
+.pk-mp-browse-all:focus {
+	background: #2271b1;
+	color: #ffffff;
+	transform: translateY(-1px);
+	box-shadow: 0 4px 10px rgba(34, 113, 177, 0.2);
+}
+
+.pk-mp-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+	gap: 24px;
+	align-items: stretch;
+}
+
+.pk-mp-card {
+	display: flex;
+	flex-direction: column;
+	background: #ffffff;
+	border: 1px solid #dcdcde;
+	border-radius: 12px;
+	overflow: hidden;
+	box-shadow: 0 3px 12px rgba(16, 24, 40, 0.06);
+	transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease;
+	opacity: 1;
+}
+
+.pk-mp-card.pk-mp-card-animate {
+	opacity: 0;
+	transform: translateY(14px);
+}
+
+.pk-mp-card.pk-mp-card-visible {
+	opacity: 1;
+	transform: translateY(0);
+	transition: opacity 0.45s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.pk-mp-card:hover {
+	transform: translateY(-5px);
+	border-color: #9ec5e6;
+	box-shadow: 0 14px 28px rgba(19, 94, 150, 0.14);
+}
+
+/* 1. Plugin Name Header */
+.pk-mp-card-header {
+	padding: 18px 20px 14px;
+	border-bottom: 1px solid #f0f0f1;
+	background: #ffffff;
+}
+
+.pk-mp-card-title {
+	margin: 0;
+	font-size: 18px;
+	font-weight: 700;
+	line-height: 1.35;
+	color: #1d2327;
+}
+
+.pk-mp-card-title a {
+	color: inherit;
+	text-decoration: none;
+	transition: color 0.2s ease;
+}
+
+.pk-mp-card-title a:hover,
+.pk-mp-card-title a:focus {
+	color: #2271b1;
+}
+
+/* 2. Featured Image with Hover Zoom & Shine Effect */
+.pk-mp-card-media {
+	position: relative;
+	overflow: hidden;
+	background: #f6f7f7;
+	aspect-ratio: 16 / 9;
+	border-bottom: 1px solid #f0f0f1;
+}
+
+.pk-mp-image-link {
+	display: block;
+	position: relative;
+	width: 100%;
+	height: 100%;
+	overflow: hidden;
+}
+
+.pk-mp-card-image {
+	display: block;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), filter 0.35s ease;
+	will-change: transform;
+}
+
+.pk-mp-image-shine {
+	position: absolute;
+	inset: 0;
+	background: linear-gradient(
+		120deg,
+		rgba(255, 255, 255, 0) 25%,
+		rgba(255, 255, 255, 0.28) 50%,
+		rgba(255, 255, 255, 0) 75%
+	);
+	transform: translateX(-110%);
+	transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+	pointer-events: none;
+}
+
+.pk-mp-card:hover .pk-mp-card-image {
+	transform: scale(1.07);
+	filter: saturate(1.08) contrast(1.03);
+}
+
+.pk-mp-card:hover .pk-mp-image-shine {
+	transform: translateX(110%);
+}
+
+/* 3. Short Description & Metadata */
+.pk-mp-card-body {
+	display: flex;
+	flex-direction: column;
+	flex: 1 1 auto;
+	padding: 18px 20px 14px;
+}
+
+.pk-mp-card-desc {
+	margin: 0 0 16px;
+	font-size: 13.5px;
+	line-height: 1.62;
+	color: #3c434a;
+	flex: 1 1 auto;
+}
+
+.pk-mp-card-meta {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	padding-top: 12px;
+	border-top: 1px dashed #e2e4e7;
+}
+
+.pk-mp-badge {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	width: fit-content;
+	max-width: 100%;
+	padding: 5px 10px;
+	border-radius: 6px;
+	font-size: 12px;
+	font-weight: 600;
+	line-height: 1.35;
+}
+
+.pk-mp-badge .dashicons {
+	width: 15px;
+	height: 15px;
+	font-size: 15px;
+	flex-shrink: 0;
+}
+
+.pk-mp-badge-category {
+	background: #eef5fc;
+	color: #135e96;
+}
+
+.pk-mp-badge-wp {
+	background: #edfaef;
+	color: #1e4620;
+}
+
+/* 4. Learn More Button with Interactive JS Glow & Ripple */
+.pk-mp-card-footer {
+	padding: 14px 20px 20px;
+}
+
+.pk-mp-learn-more-btn {
+	position: relative;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 8px;
+	width: 100%;
+	box-sizing: border-box;
+	padding: 11px 18px;
+	border: 0;
+	border-radius: 8px;
+	background: linear-gradient(135deg, #2271b1 0%, #135e96 100%);
+	color: #ffffff;
+	font-size: 14px;
+	font-weight: 600;
+	text-decoration: none;
+	overflow: hidden;
+	cursor: pointer;
+	box-shadow: 0 4px 12px rgba(34, 113, 177, 0.25);
+	transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease, background 0.25s ease;
+	--pk-btn-x: 50%;
+	--pk-btn-y: 50%;
+}
+
+.pk-mp-learn-more-btn::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	background: radial-gradient(
+		circle 95px at var(--pk-btn-x) var(--pk-btn-y),
+		rgba(255, 255, 255, 0.28),
+		rgba(255, 255, 255, 0) 70%
+	);
+	opacity: 0;
+	transition: opacity 0.25s ease;
+	pointer-events: none;
+}
+
+.pk-mp-learn-more-btn:hover,
+.pk-mp-learn-more-btn:focus {
+	color: #ffffff;
+	background: linear-gradient(135deg, #1a639e 0%, #0a4b78 100%);
+	box-shadow: 0 8px 18px rgba(19, 94, 150, 0.34);
+}
+
+.pk-mp-learn-more-btn:hover::before,
+.pk-mp-learn-more-btn:focus::before {
+	opacity: 1;
+}
+
+.pk-mp-learn-more-btn:focus {
+	outline: 2px solid #2271b1;
+	outline-offset: 2px;
+}
+
+.pk-mp-btn-label,
+.pk-mp-btn-arrow {
+	position: relative;
+	z-index: 1;
+	display: inline-flex;
+	align-items: center;
+}
+
+.pk-mp-btn-arrow {
+	transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.pk-mp-learn-more-btn:hover .pk-mp-btn-arrow,
+.pk-mp-learn-more-btn:focus .pk-mp-btn-arrow {
+	transform: translateX(4px);
+}
+
+.pk-mp-ripple {
+	position: absolute;
+	border-radius: 50%;
+	background: rgba(255, 255, 255, 0.42);
+	transform: scale(0);
+	animation: pkMpRipple 0.6s ease-out forwards;
+	pointer-events: none;
+	z-index: 0;
+}
+
+@keyframes pkMpRipple {
+	to {
+		transform: scale(4);
+		opacity: 0;
+	}
+}
+
+.pk-mp-fallback-notice {
+	margin: 12px 0;
+}
+
+@media (max-width: 782px) {
+	.pk-mp-grid {
+		grid-template-columns: 1fr;
+	}
+
+	.pk-mp-header {
+		padding: 16px;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.pk-mp-card,
+	.pk-mp-card-image,
+	.pk-mp-image-shine,
+	.pk-mp-learn-more-btn,
+	.pk-mp-btn-arrow,
+	.pk-mp-browse-all {
+		transition: none !important;
+		animation: none !important;
+		transform: none !important;
+	}
+}
